@@ -80,3 +80,23 @@ html.js [data-reveal].is-visible {
         transition: none;
     }
 }
+
+/* Toast (components/toast.blade.php) — cùng khuôn với [data-reveal] ở trên. */
+html.js [data-toast] {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 300ms ease-out, transform 300ms ease-out;
+}
+
+html.js [data-toast].is-shown {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js [data-toast] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

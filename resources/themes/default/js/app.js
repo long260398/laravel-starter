@@ -212,8 +212,50 @@ function initLightbox() {
     });
 }
 
+function initToasts() {
+    document.querySelectorAll('[data-toast]').forEach((toast) => {
+        let remaining = Number(toast.dataset.toastTimeout || 0);
+        let timer = null;
+        let startedAt = null;
+
+        const dismiss = () => {
+            toast.classList.remove('is-shown');
+            setTimeout(() => toast.remove(), 300);
+        };
+
+        const pause = () => {
+            if (timer === null) {
+                return;
+            }
+
+            clearTimeout(timer);
+            timer = null;
+            remaining -= Date.now() - startedAt;
+        };
+
+        const schedule = () => {
+            if (remaining <= 0) {
+                return;
+            }
+
+            startedAt = Date.now();
+            timer = setTimeout(dismiss, remaining);
+        };
+
+        toast.querySelector('[data-toast-close]')?.addEventListener('click', dismiss);
+        toast.addEventListener('mouseenter', pause);
+        toast.addEventListener('mouseleave', schedule);
+        toast.addEventListener('focusin', pause);
+        toast.addEventListener('focusout', schedule);
+
+        requestAnimationFrame(() => toast.classList.add('is-shown'));
+        schedule();
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
     initBannerSliders();
     initLightbox();
+    initToasts();
 });

@@ -126,6 +126,21 @@ class ContactMessageSubmissionTest extends TestCase
         $this->assertDatabaseCount('contact_messages', 1);
     }
 
+    public function test_successful_submission_shows_toast_without_static_hidden_class(): void
+    {
+        $response = $this->withHeader('referer', route('contact.create'))
+            ->followingRedirects()
+            ->post(route('contact.store'), $this->postData());
+
+        $response->assertOk();
+        $response->assertSee('Gửi liên hệ thành công, chúng tôi sẽ phản hồi sớm nhất.');
+
+        preg_match('/<div[^>]*data-toast[^>]*>/', $response->getContent(), $matches);
+        $this->assertNotEmpty($matches, 'Toast element not found in response.');
+        $this->assertStringNotContainsString('opacity-0', $matches[0]);
+        $this->assertStringNotContainsString('hidden', $matches[0]);
+    }
+
     public function test_message_html_is_escaped_in_notification_email(): void
     {
         $contactMessage = ContactMessage::factory()->create([

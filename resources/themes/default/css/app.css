@@ -29,3 +29,28 @@
     --color-surface: oklch(0.99 0.002 264);
     --color-surface-muted: oklch(0.96 0.004 264);
 }
+
+/*
+ * Toast (components/toast.blade.php) chỉ ẩn ban đầu khi <html> có class "js"
+ * (thêm bằng script đồng bộ ở đầu <head>, xem layouts/app.blade.php) — JS
+ * không chạy thì toast hiện bình thường, không bao giờ kẹt vô hình.
+ * js/app.js thêm class "is-shown" khi toast hiện.
+ */
+html.js [data-toast] {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 300ms ease-out, transform 300ms ease-out;
+}
+
+html.js [data-toast].is-shown {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js [data-toast] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

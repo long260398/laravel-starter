@@ -8,19 +8,8 @@
     <section class="mx-auto max-w-2xl px-4 py-10">
         <h1 class="text-2xl font-semibold text-ink">Liên hệ</h1>
 
-        @if (session('contact_success'))
-            <p class="mt-4 rounded-md bg-green-50 px-4 py-3 text-sm text-green-700">
-                {{ session('contact_success') }}
-            </p>
-        @endif
-
-        @if ($errors->any())
-            <ul class="mt-4 list-inside list-disc rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        @endif
+        <x-toast type="success" :message="session('contact_success')" />
+        <x-toast type="error" :message="$errors->any() ? 'Vui lòng kiểm tra lại thông tin bên dưới.' : null" />
 
         <form method="POST" action="{{ route('contact.store') }}" class="mt-6 space-y-4">
             @csrf
@@ -29,30 +18,45 @@
                 <label for="name" class="block text-sm font-medium text-ink">Họ tên</label>
                 <input type="text" id="name" name="name" value="{{ old('name') }}"
                     class="mt-1 block w-full rounded-md border border-brand-200 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none">
+                @error('name')
+                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="phone" class="block text-sm font-medium text-ink">Số điện thoại</label>
                 <input type="text" id="phone" name="phone" value="{{ old('phone') }}"
                     class="mt-1 block w-full rounded-md border border-brand-200 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none">
+                @error('phone')
+                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="email" class="block text-sm font-medium text-ink">Email</label>
                 <input type="email" id="email" name="email" value="{{ old('email') }}"
                     class="mt-1 block w-full rounded-md border border-brand-200 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none">
+                @error('email')
+                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="subject" class="block text-sm font-medium text-ink">Chủ đề</label>
                 <input type="text" id="subject" name="subject" value="{{ old('subject') }}"
                     class="mt-1 block w-full rounded-md border border-brand-200 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none">
+                @error('subject')
+                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="message" class="block text-sm font-medium text-ink">Nội dung</label>
                 <textarea id="message" name="message" rows="5"
                     class="mt-1 block w-full rounded-md border border-brand-200 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none">{{ old('message') }}</textarea>
+                @error('message')
+                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                @enderror
             </div>
 
             {{-- Honeypot: trường bẫy bot, phải để trống. Ẩn bằng CSS (không dùng type="hidden") để các trình

@@ -2,6 +2,10 @@
 <html lang="vi">
 <head>
     <meta charset="utf-8">
+    {{-- Đồng bộ, sớm nhất trong <head> — để CSS "html.js [data-toast]" (xem
+    css/app.css) chỉ ẩn toast khi JS thực sự chạy, tránh kẹt ẩn vĩnh viễn
+    nếu JS lỗi/bị tắt, và tránh flash nội dung hiện rồi ẩn lại. --}}
+    <script>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     @include('partials.seo', [
