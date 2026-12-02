@@ -49,6 +49,17 @@
 
     --color-footer: #2B3328;
     --color-footer-ink: #E9E6DD;
+
+    /*
+     * Token bắt buộc dùng chung cho view gốc core/module (xem
+     * docs/THEME-CONTRACT.md mục "Token bắt buộc").
+     */
+    --color-accent: var(--color-brand);
+    --color-avatar-a: var(--color-brand);
+    --color-avatar-b: var(--color-earth);
+    --color-surface-muted: var(--color-surface-alt);
+    --font-heading: var(--font-serif);
+    --font-body: var(--font-sans);
 }
 
 /* Ảnh hero dạng vòm: bo tròn hẳn 2 góc trên, co giãn theo viewport. */

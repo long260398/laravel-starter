@@ -9,7 +9,8 @@ class BuildPostJsonLd
     /**
      * Dựng mảng schema.org Article + BreadcrumbList cho trang chi tiết bài
      * viết. Trả về mảng PHP thuần — nơi gọi (view) chỉ `@json(...)` nó,
-     * không tự nối chuỗi JSON (giống `App\Modules\Faq\Actions\BuildFaqSchema`).
+     * không tự nối chuỗi JSON (cùng quy ước với các Action build schema.org
+     * khác trong dự án).
      *
      * @return array{article: array<string, mixed>, breadcrumb: array<string, mixed>}
      */

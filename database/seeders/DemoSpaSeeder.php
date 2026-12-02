@@ -6,10 +6,7 @@ use App\Enums\PublishStatus;
 use App\Models\Banner;
 use App\Models\Post;
 use App\Models\Setting;
-use App\Modules\Faq\Models\Faq;
-use App\Modules\Services\Models\Service;
-use App\Modules\Services\Models\ServiceCategory;
-use App\Modules\Testimonials\Models\Testimonial;
+use App\Support\Modules\ModuleRegistry;
 use Illuminate\Database\Seeder;
 
 /**
@@ -17,6 +14,12 @@ use Illuminate\Database\Seeder;
  * — spa giả "Hoa Mai Spa". Chạy thủ công: `php artisan db:seed --class=DemoSpaSeeder`.
  * Không có ảnh thật (để trống, theme tự render khối tint) — chỉ chặn chạy
  * ngoài local/testing, không đụng tới dữ liệu production.
+ *
+ * Phần dữ liệu riêng của module (Services, Testimonials, Faq...) nằm trong
+ * seeder demo của chính module đó (`app/Modules/{Tên}/Database/Seeders/`),
+ * tự đăng ký qua `ModuleRegistry::registerDemoSeeder()` — seeder này không
+ * biết tên module nào cụ thể, chỉ lặp lại {@see ModuleRegistry::demoSeeders()}.
+ * Module đang tắt thì seeder của nó không đăng ký được, tự bị bỏ qua.
  */
 class DemoSpaSeeder extends Seeder
 {
@@ -30,9 +33,7 @@ class DemoSpaSeeder extends Seeder
 
         $this->seedSettings();
         $this->seedBanners();
-        $this->seedServices();
-        $this->seedTestimonials();
-        $this->seedFaqs();
+        $this->call(module_registry()->demoSeeders());
         $this->seedPosts();
     }
 
@@ -76,161 +77,6 @@ class DemoSpaSeeder extends Seeder
             'position' => 'home_middle',
             'status' => PublishStatus::Published,
         ]);
-    }
-
-    private function seedServices(): void
-    {
-        $massage = ServiceCategory::create([
-            'name' => 'Massage & Trị liệu',
-            'slug' => 'massage-tri-lieu',
-            'status' => PublishStatus::Published,
-        ]);
-
-        $skincare = ServiceCategory::create([
-            'name' => 'Chăm sóc da mặt',
-            'slug' => 'cham-soc-da-mat',
-            'status' => PublishStatus::Published,
-        ]);
-
-        $services = [
-            [
-                'category' => $massage,
-                'name' => 'Massage toàn thân thảo mộc',
-                'short_description' => 'Xoa bóp bằng túi thảo mộc ấm, thư giãn toàn thân.',
-                'price' => 850000,
-                'duration' => '90 phút',
-                'is_featured' => true,
-            ],
-            [
-                'category' => $massage,
-                'name' => 'Massage đá nóng',
-                'short_description' => 'Dùng đá bazan làm nóng để giải phóng cơ bắp căng mỏi.',
-                'price' => 750000,
-                'duration' => '75 phút',
-                'is_featured' => true,
-            ],
-            [
-                'category' => $massage,
-                'name' => 'Bấm huyệt chân',
-                'short_description' => 'Kích thích huyệt đạo lòng bàn chân, lưu thông khí huyết.',
-                'price' => 450000,
-                'duration' => '45 phút',
-                'is_featured' => true,
-            ],
-            [
-                'category' => $massage,
-                'name' => 'Massage cổ vai gáy',
-                'short_description' => 'Giảm căng mỏi vùng cổ, vai, gáy cho người làm việc văn phòng.',
-                'price' => 400000,
-                'duration' => '40 phút',
-                'is_featured' => false,
-            ],
-            [
-                'category' => $skincare,
-                'name' => 'Chăm sóc da mặt chuyên sâu',
-                'short_description' => 'Làm sạch sâu, cấp ẩm và phục hồi da bằng tinh chất thiên nhiên.',
-                'price' => 650000,
-                'duration' => '60 phút',
-                'is_featured' => true,
-            ],
-            [
-                'category' => $skincare,
-                'name' => 'Trị liệu mụn',
-                'short_description' => 'Lộ trình cá nhân hoá theo tình trạng da từng khách.',
-                'price' => null,
-                'duration' => '60 phút',
-                'is_featured' => false,
-            ],
-            [
-                'category' => $skincare,
-                'name' => 'Ủ trắng da toàn thân',
-                'short_description' => 'Loại bỏ da chết, cấp ẩm và làm sáng da toàn thân.',
-                'price' => 550000,
-                'duration' => '50 phút',
-                'is_featured' => true,
-            ],
-            [
-                'category' => $skincare,
-                'name' => 'Gói dưỡng da cô dâu',
-                'short_description' => 'Liệu trình chăm sóc da chuyên sâu trước ngày cưới.',
-                'price' => 1800000,
-                'duration' => '120 phút',
-                'is_featured' => true,
-            ],
-        ];
-
-        foreach ($services as $data) {
-            Service::create([
-                'service_category_id' => $data['category']->id,
-                'name' => $data['name'],
-                'slug' => str($data['name'])->slug(),
-                'short_description' => $data['short_description'],
-                'content' => $data['short_description'],
-                'price' => $data['price'],
-                'price_note' => $data['price'] !== null ? 'Từ' : null,
-                'duration' => $data['duration'],
-                'is_featured' => $data['is_featured'],
-                'status' => PublishStatus::Published,
-            ]);
-        }
-    }
-
-    private function seedTestimonials(): void
-    {
-        $testimonials = [
-            [
-                'customer_name' => 'Minh Anh',
-                'customer_title' => 'Khách hàng thân thiết',
-                'content' => 'Không gian ở Hoa Mai Spa khiến tôi quên hết mệt mỏi sau mỗi buổi làm. Nhân viên tư vấn rất tận tâm.',
-                'rating' => 5,
-            ],
-            [
-                'customer_name' => 'Quốc Bảo',
-                'customer_title' => null,
-                'content' => 'Dịch vụ massage đá nóng thực sự tuyệt vời, tôi ngủ ngon hơn rất nhiều sau mỗi lần đến đây.',
-                'rating' => 5,
-            ],
-            [
-                'customer_name' => 'Thu Hà',
-                'customer_title' => 'Freelancer',
-                'content' => 'Mình rất thích gói chăm sóc da mặt, da sáng và mềm hơn hẳn sau vài buổi.',
-                'rating' => 4,
-            ],
-        ];
-
-        foreach ($testimonials as $data) {
-            Testimonial::create([...$data, 'status' => PublishStatus::Published]);
-        }
-    }
-
-    private function seedFaqs(): void
-    {
-        $faqs = [
-            [
-                'question' => 'Tôi cần đặt lịch trước bao lâu?',
-                'answer' => 'Bạn nên đặt lịch trước ít nhất 1 ngày qua Zalo hoặc hotline để được giữ đúng giờ mong muốn.',
-            ],
-            [
-                'question' => 'Hoa Mai Spa có phục vụ khách theo nhóm không?',
-                'answer' => 'Có, chúng tôi nhận đặt lịch cho nhóm từ 2 khách trở lên, vui lòng liên hệ trước để được bố trí phòng phù hợp.',
-            ],
-            [
-                'question' => 'Tôi có thể đổi hoặc hủy lịch hẹn không?',
-                'answer' => 'Bạn có thể đổi lịch miễn phí nếu báo trước 4 giờ. Hủy sát giờ hẹn có thể mất phí giữ chỗ.',
-            ],
-            [
-                'question' => 'Spa có sản phẩm dành cho da nhạy cảm không?',
-                'answer' => 'Có, toàn bộ sản phẩm chăm sóc da tại Hoa Mai Spa đều chiết xuất từ thiên nhiên, phù hợp với da nhạy cảm.',
-            ],
-            [
-                'question' => 'Hoa Mai Spa có hình thức thanh toán nào?',
-                'answer' => 'Chúng tôi nhận thanh toán bằng tiền mặt, chuyển khoản và ví điện tử.',
-            ],
-        ];
-
-        foreach ($faqs as $data) {
-            Faq::create([...$data, 'status' => PublishStatus::Published]);
-        }
     }
 
     private function seedPosts(): void

@@ -28,6 +28,17 @@
     --color-ink-muted: oklch(0.48 0.02 264);
     --color-surface: oklch(0.99 0.002 264);
     --color-surface-muted: oklch(0.96 0.004 264);
+
+    /*
+     * Token bắt buộc dùng chung cho view gốc core/module (xem
+     * docs/THEME-CONTRACT.md mục "Token bắt buộc") — theme nào không có hệ
+     * màu/font riêng đa dạng như spa-natural vẫn alias được sang token đã có.
+     */
+    --color-accent: var(--color-brand-600);
+    --color-avatar-a: var(--color-brand-600);
+    --color-avatar-b: var(--color-brand-800);
+    --font-heading: var(--font-sans);
+    --font-body: var(--font-sans);
 }
 
 /*

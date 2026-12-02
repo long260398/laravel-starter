@@ -126,3 +126,29 @@ bản override (core lẫn module), không cần khai riêng.
   - view của theme `default` (`../../default/views/**/*.blade.php`) — trừ khi
     chính nó là `default`;
   - view của module (`../../../../app/Modules/*/resources/views/**/*.blade.php`).
+
+### Token bắt buộc (màu + font)
+
+View gốc của core và module — view mà MỌI theme phải fallback render được vì
+không có bản override riêng — chỉ được dùng đúng các token dưới đây, không
+dùng token chi tiết hơn của riêng 1 theme (ví dụ `brand-700`, `surface-alt`):
+theme khác có thể không định nghĩa token đó, Tailwind sẽ không sinh ra class
+tương ứng — **không lỗi, chỉ im lặng mất style** (chữ/nền trong suốt), rất dễ
+bỏ sót lúc review. Mỗi theme khai báo đủ các custom property sau trong khối
+`@theme` của `css/app.css` — được phép alias sang token khác của chính theme
+đó bằng `var(--token-kia)`, không bắt buộc giá trị giống nhau giữa các theme:
+
+| Token | Dùng cho |
+|---|---|
+| `--color-accent` | Màu nhấn chính (link, icon, chữ trên nền nhạt). |
+| `--color-avatar-a`, `--color-avatar-b` | 2 tông nền cho avatar chữ cái đầu (thành viên không có ảnh) — chọn 1 trong 2 theo hash tên để ổn định qua các lần render, xem `TeamMember::avatarToneOf()`. |
+| `--color-ink`, `--color-ink-muted` | Chữ chính / chữ phụ. |
+| `--color-surface`, `--color-surface-muted` | Nền trang / nền khối nhạt (tag, pill, card phụ). |
+| `--font-heading` | Font tiêu đề (`h1`–`h3` của view gốc). |
+| `--font-body` | Font nội dung — mặc định đã áp dụng toàn trang qua `--font-sans`/`body`, khai thêm để view gốc chọn tường minh khi cần (ví dụ đặt cạnh `font-heading` trên cùng khối). |
+
+`ThemeContractTest::test_each_theme_css_defines_the_required_baseline_tokens()`
+quét `css/app.css` của mỗi theme, fail nếu thiếu token nào ở trên. Quy tắc
+này chỉ áp dụng cho view mới hoặc view đang được sửa theo hợp đồng — không
+bắt buộc refactor ngay các view gốc cũ đang dùng token chi tiết hơn (ví dụ
+`services/show.blade.php` dùng `brand-700`) nếu chưa có yêu cầu sửa.

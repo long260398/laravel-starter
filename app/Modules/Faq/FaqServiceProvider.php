@@ -2,6 +2,7 @@
 
 namespace App\Modules\Faq;
 
+use App\Modules\Faq\Database\Seeders\FaqDemoSeeder;
 use App\Modules\Faq\Models\Faq;
 use App\Modules\Faq\Policies\FaqPolicy;
 use App\Support\Modules\ModuleRegistry;
@@ -26,6 +27,8 @@ class FaqServiceProvider extends ServiceProvider
         $registry = $this->app->make(ModuleRegistry::class);
 
         $registry->registerNavItem('faq::nav-item');
+
+        $registry->registerDemoSeeder(FaqDemoSeeder::class);
 
         $registry->registerSitemapUrls(function (): array {
             $latestFaq = Faq::query()->published()->latest('updated_at')->first();

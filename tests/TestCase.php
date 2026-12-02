@@ -31,7 +31,7 @@ abstract class TestCase extends BaseTestCase
     /**
      * @return array<int, string>
      */
-    private function allModuleMigrationPaths(): array
+    protected function allModuleMigrationPaths(): array
     {
         return glob(base_path('app/Modules/*/Database/Migrations'), GLOB_ONLYDIR) ?: [];
     }

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Testimonials;
 
+use App\Modules\Testimonials\Database\Seeders\TestimonialsDemoSeeder;
 use App\Modules\Testimonials\Models\Testimonial;
 use App\Modules\Testimonials\Policies\TestimonialPolicy;
 use App\Support\Modules\ModuleRegistry;
@@ -28,6 +29,8 @@ class TestimonialsServiceProvider extends ServiceProvider
         $registry->registerHomeSection('testimonials::home-section', fn (): array => [
             'testimonials' => Testimonial::query()->published()->orderBy('sort_order')->take(6)->get(),
         ]);
+
+        $registry->registerDemoSeeder(TestimonialsDemoSeeder::class);
 
         $registry->registerThemeViewContract(function (): array {
             $testimonial = Testimonial::factory()->published()->create();

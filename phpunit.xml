@@ -33,6 +33,7 @@
         <env name="MODULE_FLOATING_CONTACT" value="true"/>
         <env name="MODULE_GALLERY" value="true"/>
         <env name="MODULE_SERVICES" value="true"/>
+        <env name="MODULE_TEAM" value="true"/>
         <env name="MODULE_TESTIMONIALS" value="true"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>

@@ -45,6 +45,11 @@ class ModuleRegistry
     private array $bookableSources = [];
 
     /**
+     * @var array<int, class-string>
+     */
+    private array $demoSeeders = [];
+
+    /**
      * @param  array<string, mixed>|Closure  $data
      */
     public function registerNavItem(string $view, array|Closure $data = [], int $priority = 0): void
@@ -102,6 +107,28 @@ class ModuleRegistry
     public function registerBookableSource(string $key, string $label, callable $provider): void
     {
         $this->bookableSources[$key] = ['label' => $label, 'provider' => $provider];
+    }
+
+    /**
+     * Seeder dữ liệu demo riêng của module (xem docs/STANDARDS.md) — module
+     * nào có dữ liệu demo tự đăng ký class Seeder của mình ở đây, thay vì
+     * seeder demo của core (`DemoSpaSeeder`) biết tên model cụ thể của module.
+     * Chỉ module đang bật mới đăng ký được (provider không boot khi tắt), nên
+     * core chỉ cần lặp {@see demoSeeders()} mà không cần tự kiểm tra lại cờ.
+     * Seeder của module vẫn phải tự chặn ngoài local/testing (có thể bị gọi
+     * trực tiếp qua `--class=`, không chỉ qua DemoSpaSeeder).
+     */
+    public function registerDemoSeeder(string $seederClass): void
+    {
+        $this->demoSeeders[] = $seederClass;
+    }
+
+    /**
+     * @return array<int, class-string>
+     */
+    public function demoSeeders(): array
+    {
+        return $this->demoSeeders;
     }
 
     /**

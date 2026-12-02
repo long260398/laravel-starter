@@ -186,6 +186,44 @@ class ThemeContractTest extends TestCase
         }
     }
 
+    /**
+     * View gốc (core/module) chỉ được dùng token trong danh sách bắt buộc
+     * (docs/THEME-CONTRACT.md mục "Token bắt buộc") — thiếu 1 token ở theme
+     * nào đó không gây lỗi, chỉ im lặng mất style (nền/chữ trong suốt), rất dễ
+     * lọt qua review bằng mắt. Quét thẳng source `css/app.css`, không cần
+     * build asset.
+     */
+    public function test_each_theme_css_defines_the_required_baseline_tokens(): void
+    {
+        $requiredTokens = [
+            '--color-accent',
+            '--color-avatar-a',
+            '--color-avatar-b',
+            '--color-ink',
+            '--color-ink-muted',
+            '--color-surface',
+            '--color-surface-muted',
+            '--font-heading',
+            '--font-body',
+        ];
+
+        foreach ($this->discoverThemes() as $theme) {
+            $cssPath = resource_path("themes/{$theme}/css/app.css");
+
+            $this->assertFileExists($cssPath, "Theme [{$theme}] thiếu css/app.css.");
+
+            $css = File::get($cssPath);
+
+            foreach ($requiredTokens as $token) {
+                $this->assertMatchesRegularExpression(
+                    '/'.preg_quote($token, '/').'\s*:/',
+                    $css,
+                    "Theme [{$theme}] thiếu token bắt buộc {$token} trong css/app.css (xem docs/THEME-CONTRACT.md mục \"Token bắt buộc\")."
+                );
+            }
+        }
+    }
+
     public function test_theme_does_not_ship_views_outside_the_contract(): void
     {
         $allowedCore = array_keys($this->coreViewSamples());

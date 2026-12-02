@@ -1,0 +1,18 @@
+{
+    "sourceFile": ".claude/settings.local.json",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1796197527273,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1796197527272,
+            "name": "Commit-0",
+            "content": "{\n  \"permissions\": {\n    \"allow\": [\n      \"Bash(cd:*)\",\n      \"Bash(tail:*)\",\n      \"Bash(head:*)\",\n      \"Bash(grep:*)\",\n      \"Bash(php artisan test:*)\",\n      \"Bash(php artisan migrate)\",\n      \"Bash(php artisan route:list:*)\",\n      \"Bash(php artisan make:*)\",\n      \"Bash(php artisan view:clear)\",\n      \"Bash(php artisan config:clear)\",\n      \"Bash(vendor/bin/pint:*)\",\n      \"Bash(npm run build)\",\n      \"Bash(git status:*)\",\n      \"Bash(git diff:*)\",\n      \"Bash(git log:*)\"\n    ],\n    \"deny\": [\n      \"Bash(git commit:*)\",\n      \"Bash(git push:*)\",\n      \"Bash(git reset:*)\",\n      \"Bash(git checkout:*)\",\n      \"Bash(rm -rf:*)\",\n      \"Bash(composer require:*)\",\n      \"Bash(composer remove:*)\",\n      \"Bash(npm install:*)\",\n      \"Bash(php artisan migrate:fresh:*)\",\n      \"Bash(php artisan db:wipe:*)\",\n      \"Bash(php artisan tinker:*)\"\n    ]\n  }\n}"
+        }
+    ]
+}

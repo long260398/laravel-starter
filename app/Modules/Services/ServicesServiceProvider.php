@@ -2,6 +2,7 @@
 
 namespace App\Modules\Services;
 
+use App\Modules\Services\Database\Seeders\ServicesDemoSeeder;
 use App\Modules\Services\Models\Service;
 use App\Modules\Services\Models\ServiceCategory;
 use App\Modules\Services\Policies\ServiceCategoryPolicy;
@@ -29,6 +30,8 @@ class ServicesServiceProvider extends ServiceProvider
         $registry = $this->app->make(ModuleRegistry::class);
 
         $registry->registerNavItem('services::nav-item');
+
+        $registry->registerDemoSeeder(ServicesDemoSeeder::class);
 
         $registry->registerHomeSection('services::home-section', fn (): array => [
             'services' => Service::query()->published()->featured()->orderBy('sort_order')->take(6)->get(),

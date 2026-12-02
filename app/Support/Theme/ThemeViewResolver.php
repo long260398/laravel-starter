@@ -6,7 +6,7 @@ use Illuminate\Contracts\View\Factory;
 
 /**
  * Nối theme vào cơ chế resolve view của Laravel mà không bắt controller/module
- * đổi tên view (`view('home')`, `view('services::index')` giữ nguyên).
+ * đổi tên view (`view('home')`, `view('{module}::index')` giữ nguyên).
  *
  * - View không namespace (layout, home, blog...): prepend path của theme
  *   đang active rồi tới theme mặc định vào finder — Laravel tự tìm theo thứ
@@ -15,10 +15,11 @@ use Illuminate\Contracts\View\Factory;
  *   `errors::` từ `config('view.paths')` mỗi lần render exception (xem
  *   Illuminate\Foundation\Exceptions\RegisterErrorViewPaths) — nhờ vậy
  *   errors/404,500 của theme cũng fallback đúng thứ tự.
- * - View namespace của module (`services::`, `gallery::`): module vẫn tự
- *   `loadViewsFrom` như cũ; ở đây chỉ `replaceNamespace` để chèn thư mục
- *   override của theme (`{theme}/views/modules/{module}`) lên trước view gốc của
- *   module — không cần quan tâm module provider boot trước hay sau.
+ * - View namespace của module (ví dụ `{module}::`, mỗi module tự chọn khóa
+ *   riêng theo `config('modules')`): module vẫn tự `loadViewsFrom` như cũ; ở
+ *   đây chỉ `replaceNamespace` để chèn thư mục override của theme
+ *   (`{theme}/views/modules/{module}`) lên trước view gốc của module — không
+ *   cần quan tâm module provider boot trước hay sau.
  */
 class ThemeViewResolver
 {

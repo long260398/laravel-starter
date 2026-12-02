@@ -5,6 +5,7 @@ use App\Modules\Faq\FaqServiceProvider;
 use App\Modules\FloatingContact\FloatingContactServiceProvider;
 use App\Modules\Gallery\GalleryServiceProvider;
 use App\Modules\Services\ServicesServiceProvider;
+use App\Modules\Team\TeamServiceProvider;
 use App\Modules\Testimonials\TestimonialsServiceProvider;
 
 return [
@@ -80,6 +81,15 @@ return [
         'namespace' => 'App\\Modules\\Booking',
         'route_prefixes' => ['booking'],
         'label' => 'Đặt lịch',
+    ],
+
+    'team' => [
+        'enabled' => (bool) env('MODULE_TEAM', false),
+        'provider' => TeamServiceProvider::class,
+        'path' => app_path('Modules/Team'),
+        'namespace' => 'App\\Modules\\Team',
+        'route_prefixes' => ['team'],
+        'label' => 'Đội ngũ',
     ],
 
 ];
