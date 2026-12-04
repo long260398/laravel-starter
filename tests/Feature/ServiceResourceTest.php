@@ -155,20 +155,20 @@ class ServiceResourceTest extends TestCase
     {
         $service = Service::factory()->make(['price' => 1200000, 'price_note' => null]);
 
-        $this->assertSame('1.200.000đ', $service->price_label);
+        $this->assertSame('1.200.000₫', $service->price_label);
     }
 
     public function test_price_label_appends_note_starting_with_slash_after_price(): void
     {
         $service = Service::factory()->make(['price' => 1200000, 'price_note' => '/buổi']);
 
-        $this->assertSame('1.200.000đ/buổi', $service->price_label);
+        $this->assertSame('1.200.000₫/buổi', $service->price_label);
     }
 
     public function test_price_label_prefixes_note_not_starting_with_slash_before_price(): void
     {
         $service = Service::factory()->make(['price' => 500000, 'price_note' => 'Từ']);
 
-        $this->assertSame('Từ 500.000đ', $service->price_label);
+        $this->assertSame('Từ 500.000₫', $service->price_label);
     }
 }

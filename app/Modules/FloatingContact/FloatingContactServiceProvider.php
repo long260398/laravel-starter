@@ -2,7 +2,7 @@
 
 namespace App\Modules\FloatingContact;
 
-use App\Modules\FloatingContact\Support\FloatingContactLinks;
+use App\Support\ContactLinks;
 use App\Support\Modules\ModuleRegistry;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,13 +23,13 @@ class FloatingContactServiceProvider extends ServiceProvider
 
         $registry->registerLayoutPartial('body_end', 'floating_contact::widget', fn (): array => [
             'callUrl' => setting('floating_contact.enable_call', false)
-                ? FloatingContactLinks::telLink((string) setting('hotline', ''))
+                ? ContactLinks::telLink((string) setting('hotline', ''))
                 : null,
             'zaloUrl' => setting('floating_contact.enable_zalo', false)
-                ? FloatingContactLinks::zaloLink((string) setting('zalo_url', ''))
+                ? ContactLinks::zaloLink((string) setting('zalo_url', ''))
                 : null,
             'messengerUrl' => setting('floating_contact.enable_messenger', false)
-                ? FloatingContactLinks::messengerLink((string) setting('messenger_url', ''))
+                ? ContactLinks::messengerLink((string) setting('messenger_url', ''))
                 : null,
             'position' => setting('floating_contact.position', 'right'),
         ]);

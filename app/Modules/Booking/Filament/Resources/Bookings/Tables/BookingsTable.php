@@ -4,6 +4,7 @@ namespace App\Modules\Booking\Filament\Resources\Bookings\Tables;
 
 use App\Modules\Booking\Enums\BookingStatus;
 use App\Modules\Booking\Models\Booking;
+use App\Support\ContactLinks;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -68,11 +69,11 @@ class BookingsTable
                 Action::make('call')
                     ->label('Gọi điện')
                     ->icon(Heroicon::OutlinedPhone)
-                    ->url(fn (Booking $booking): string => self::telLink($booking->phone)),
+                    ->url(fn (Booking $booking): string => ContactLinks::telLink($booking->phone) ?? '#'),
                 Action::make('zalo')
                     ->label('Zalo')
                     ->icon(Heroicon::OutlinedChatBubbleLeftRight)
-                    ->url(fn (Booking $booking): string => self::zaloLink($booking->phone))
+                    ->url(fn (Booking $booking): string => ContactLinks::zaloLink($booking->phone) ?? '#')
                     ->openUrlInNewTab(),
                 EditAction::make(),
                 DeleteAction::make(),
@@ -82,15 +83,5 @@ class BookingsTable
                     DeleteBulkAction::make(),
                 ]),
             ]);
-    }
-
-    private static function telLink(string $phone): string
-    {
-        return 'tel:'.preg_replace('/\D/', '', $phone);
-    }
-
-    private static function zaloLink(string $phone): string
-    {
-        return 'https://zalo.me/'.preg_replace('/\D/', '', $phone);
     }
 }

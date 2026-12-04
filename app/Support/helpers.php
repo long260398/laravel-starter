@@ -40,3 +40,18 @@ if (! function_exists('active_theme')) {
         return app(ActiveTheme::class);
     }
 }
+
+if (! function_exists('format_vnd')) {
+    /**
+     * Định dạng số tiền VND dùng chung toàn app (vd 1250000 -> "1.250.000₫").
+     * `null` -> "Liên hệ" (quy ước giá chưa công khai).
+     */
+    function format_vnd(?int $amount): string
+    {
+        if ($amount === null) {
+            return 'Liên hệ';
+        }
+
+        return number_format($amount, 0, ',', '.').'₫';
+    }
+}

@@ -1,12 +1,18 @@
 <?php
 
-namespace App\Modules\FloatingContact\Support;
+namespace App\Support;
 
 /**
- * Chuyển giá trị thô trong Settings thành link an toàn cho nút liên hệ nổi.
- * Mọi hàm trả `null` khi giá trị rỗng hoặc không hợp lệ — view tự ẩn nút đó.
+ * Chuyển số điện thoại / URL thô (Settings, hoặc số điện thoại khách nhập ở
+ * Booking) thành link an toàn cho nút gọi/Zalo/Messenger. Mọi hàm trả `null`
+ * khi giá trị rỗng hoặc không hợp lệ — nơi gọi tự ẩn nút đó (hoặc tự quyết
+ * fallback, xem BookingsTable).
+ *
+ * Đặt ở core (không phải trong module FloatingContact) vì nhiều module dùng
+ * chung (FloatingContact, Booking, Products) — module không phụ thuộc chéo
+ * module khác.
  */
-class FloatingContactLinks
+class ContactLinks
 {
     private const string ZALO_PREFIX = 'https://zalo.me/';
 
@@ -35,8 +41,8 @@ class FloatingContactLinks
 
     /**
      * Nhận `https://zalo.me/{chuỗi chữ-số}` (số điện thoại hoặc ID Official
-     * Account) và chặn mọi domain/scheme khác. Nếu Settings lưu số điện
-     * thoại thô (không phải URL) thì tự ghép thành `https://zalo.me/{số}`.
+     * Account) và chặn mọi domain/scheme khác. Nếu giá trị là số điện thoại
+     * thô (không phải URL) thì tự ghép thành `https://zalo.me/{số}`.
      */
     public static function zaloLink(string $value): ?string
     {

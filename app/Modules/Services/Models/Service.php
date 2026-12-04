@@ -97,19 +97,16 @@ class Service extends Model implements HasMediaUsageLabel
     }
 
     /**
-     * Giá hiển thị: null → "Liên hệ". `price_note` bắt đầu bằng "/" được nối thẳng
-     * sau giá (vd "1.200.000đ/buổi"), ngược lại đặt trước giá (vd "Từ 1.200.000đ").
+     * Giá hiển thị: null → "Liên hệ" (qua {@see format_vnd()}, dùng chung toàn
+     * app). `price_note` bắt đầu bằng "/" được nối thẳng sau giá (vd
+     * "1.200.000₫/buổi"), ngược lại đặt trước giá (vd "Từ 1.200.000₫").
      */
     protected function priceLabel(): Attribute
     {
         return Attribute::get(function (): string {
-            if ($this->price === null) {
-                return 'Liên hệ';
-            }
+            $formatted = format_vnd($this->price);
 
-            $formatted = number_format((float) $this->price, 0, ',', '.').'đ';
-
-            if (blank($this->price_note)) {
+            if ($this->price === null || blank($this->price_note)) {
                 return $formatted;
             }
 

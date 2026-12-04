@@ -4,6 +4,7 @@ use App\Modules\Booking\BookingServiceProvider;
 use App\Modules\Faq\FaqServiceProvider;
 use App\Modules\FloatingContact\FloatingContactServiceProvider;
 use App\Modules\Gallery\GalleryServiceProvider;
+use App\Modules\Products\ProductsServiceProvider;
 use App\Modules\Services\ServicesServiceProvider;
 use App\Modules\Team\TeamServiceProvider;
 use App\Modules\Testimonials\TestimonialsServiceProvider;
@@ -90,6 +91,15 @@ return [
         'namespace' => 'App\\Modules\\Team',
         'route_prefixes' => ['team'],
         'label' => 'Đội ngũ',
+    ],
+
+    'products' => [
+        'enabled' => (bool) env('MODULE_PRODUCTS', false),
+        'provider' => ProductsServiceProvider::class,
+        'path' => app_path('Modules/Products'),
+        'namespace' => 'App\\Modules\\Products',
+        'route_prefixes' => ['products'],
+        'label' => 'Sản phẩm',
     ],
 
 ];

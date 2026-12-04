@@ -15,18 +15,23 @@
             <aside class="order-1 rounded-md border border-brand-200 bg-surface-muted px-4 py-4 text-sm text-ink lg:order-2 lg:w-72 lg:shrink-0">
                 <p class="font-medium text-ink">Cần hỗ trợ nhanh?</p>
 
-                @if (setting('hotline'))
+                @php
+                    $hotlineLink = \App\Support\ContactLinks::telLink((string) setting('hotline', ''));
+                    $zaloLink = \App\Support\ContactLinks::zaloLink((string) setting('zalo_url', ''));
+                @endphp
+
+                @if ($hotlineLink)
                     <p class="mt-3">
-                        <a href="tel:{{ preg_replace('/\D/', '', setting('hotline')) }}" class="font-medium text-brand-600 hover:underline">
+                        <a href="{{ $hotlineLink }}" class="font-medium text-brand-600 hover:underline">
                             Hotline: {{ setting('hotline') }}
                         </a>
                     </p>
                 @endif
 
-                @if (setting('zalo_url'))
+                @if ($zaloLink)
                     <p class="mt-2">
                         <a
-                            href="{{ setting('zalo_url') }}"
+                            href="{{ $zaloLink }}"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="inline-flex items-center gap-1 rounded-md bg-brand-600 px-3 py-1.5 text-xs font-medium text-surface hover:bg-brand-700"
