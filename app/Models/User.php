@@ -28,6 +28,14 @@ class User extends Authenticatable implements FilamentUser
                 return;
             }
 
+            // Chặn ở tầng model, không chỉ disable field trên UI (UserForm) —
+            // disable chỉ ngăn được qua đúng form Filament, không ngăn được
+            // nếu ai đó gọi update() trực tiếp hoặc qua Livewire bằng payload
+            // tự dựng.
+            if (auth()->check() && auth()->id() === $user->getKey()) {
+                throw new RuntimeException('Không thể tự đổi vai trò hoặc tự khoá tài khoản của chính mình.');
+            }
+
             if ($user->role === UserRole::Admin && $user->is_active) {
                 return;
             }

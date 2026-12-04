@@ -78,4 +78,47 @@ class UserAdminGuardTest extends TestCase
 
         $this->assertSame('Tên mới', $editor->refresh()->name);
     }
+
+    /**
+     * Guard "0 Admin active" ở trên dựa vào state cũ/mới của bản ghi, không
+     * biết ai đang đăng nhập — guard này riêng, chặn CHÍNH NGƯỜI ĐANG ĐĂNG
+     * NHẬP tự đổi role/is_active của mình, dù còn admin khác hay không (xem
+     * App\Models\User::booted()). Khác UserForm chỉ disable field trên UI —
+     * đây chặn cả khi gọi update() trực tiếp, không qua form Filament.
+     */
+    public function test_cannot_self_demote_even_while_authenticated(): void
+    {
+        $admin = User::factory()->admin()->create();
+        User::factory()->admin()->create(); // còn admin khác — guard "0 admin" không phải lý do chặn ở đây
+
+        $this->actingAs($admin);
+
+        $this->expectException(RuntimeException::class);
+
+        $admin->update(['role' => UserRole::Editor]);
+    }
+
+    public function test_cannot_self_deactivate_even_while_authenticated(): void
+    {
+        $admin = User::factory()->admin()->create();
+        User::factory()->admin()->create();
+
+        $this->actingAs($admin);
+
+        $this->expectException(RuntimeException::class);
+
+        $admin->update(['is_active' => false]);
+    }
+
+    public function test_admin_can_change_role_of_another_user_while_authenticated(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $other = User::factory()->editor()->create();
+
+        $this->actingAs($admin);
+
+        $other->update(['role' => UserRole::Admin]);
+
+        $this->assertSame(UserRole::Admin, $other->refresh()->role);
+    }
 }

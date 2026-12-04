@@ -99,6 +99,17 @@ return [
             'expire' => 60,
             'throttle' => 60,
         ],
+
+        // Link mời Admin tạo cho user mới (hoặc "Gửi lại link mời") — bảng
+        // token RIÊNG với broker 'users' ở trên, để hạn 48h của link mời
+        // không ảnh hưởng hạn 60 phút của "Quên mật khẩu" tự phục vụ (2 broker
+        // dùng chung 1 bảng sẽ dùng chung luôn hạn hiệu lực đọc từ bảng đó).
+        'invites' => [
+            'provider' => 'users',
+            'table' => 'invite_tokens',
+            'expire' => 60 * 48,
+            'throttle' => 60,
+        ],
     ],
 
     /*

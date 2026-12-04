@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Enums\NavigationGroup;
+use App\Filament\Pages\Auth\AcceptInviteOrResetPassword;
 use App\Http\Middleware\SecurityHeaders;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -30,6 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
+            ->passwordReset(resetAction: AcceptInviteOrResetPassword::class)
             ->brandName(fn () => setting('site_name', config('app.name')))
             ->brandLogo(fn () => public_file_url(setting('logo')))
             ->brandLogoHeight('2.5rem')

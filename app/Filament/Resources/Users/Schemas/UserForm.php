@@ -8,7 +8,6 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
-use Illuminate\Validation\Rules\Password;
 
 class UserForm
 {
@@ -25,33 +24,26 @@ class UserForm
                     ->email()
                     ->required()
                     ->unique(ignoreRecord: true)
-                    ->maxLength(255),
+                    ->maxLength(255)
+                    ->helperText(fn (string $operation): ?string => $operation === 'create'
+                        ? 'Hệ thống sẽ gửi email đặt mật khẩu tới địa chỉ này — không cần nhập mật khẩu ở đây.'
+                        : null),
                 Select::make('role')
                     ->label('Vai trò')
                     ->options(UserRole::class)
                     ->required()
                     ->native(false)
-                    ->disabled(fn (?User $record): bool => $record?->is(auth()->user()) ?? false),
+                    ->disabled(fn (?User $record): bool => $record?->is(auth()->user()) ?? false)
+                    ->helperText(fn (?User $record): ?string => $record?->is(auth()->user())
+                        ? 'Không thể tự đổi vai trò của chính mình.'
+                        : null),
                 Toggle::make('is_active')
                     ->label('Đang hoạt động')
                     ->default(true)
-                    ->disabled(fn (?User $record): bool => $record?->is(auth()->user()) ?? false),
-                TextInput::make('password')
-                    ->label('Mật khẩu')
-                    ->password()
-                    ->revealable()
-                    ->rule(Password::default())
-                    ->confirmed()
-                    ->required(fn (string $operation): bool => $operation === 'create')
-                    ->dehydrated(fn (?string $state): bool => filled($state))
-                    ->maxLength(255),
-                TextInput::make('password_confirmation')
-                    ->label('Xác nhận mật khẩu')
-                    ->password()
-                    ->revealable()
-                    ->required(fn (string $operation): bool => $operation === 'create')
-                    ->dehydrated(false)
-                    ->maxLength(255),
+                    ->disabled(fn (?User $record): bool => $record?->is(auth()->user()) ?? false)
+                    ->helperText(fn (?User $record): ?string => $record?->is(auth()->user())
+                        ? 'Không thể tự khoá tài khoản của chính mình.'
+                        : 'Khoá tài khoản sẽ chặn đăng nhập ngay từ lượt truy cập tiếp theo.'),
             ]);
     }
 }
